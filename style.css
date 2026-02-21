@@ -1,0 +1,107 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    margin:20px;
+    text-align: center;
+    background-color: #f6f6f6;
+    color: black;
+    transition: background-color 0.3s ease;
+}
+.cookie {
+     background-color: white;
+     margin: 20px auto 20px auto;
+     width:100%;
+    max-width:400px;
+    height:auto;
+    min-height:180px;
+     padding: 20px;
+     border-radius :10px;
+    
+}
+.cookie h2 {
+    margin-bottom:0px;
+    padding:20px;
+}
+.cookie input {
+     margin-bottom:20px;
+     border:1px solid #ececec;
+     background-color:#f6f6f6;
+    border-radius:5px;
+    padding:10px;
+    width:300px;
+}
+.cookie button {
+    cursor: pointer;
+    background-color: blue;
+    color: white;
+    border-radius: 5px;
+    gap: 10px;
+    border: none;
+    padding: 10px;
+    margin-bottom:20px;
+    margin-right:5px;
+}
+.local {
+      background-color: #ffffff;
+     margin: 20px auto 20px auto;
+     width:100%;
+     max-width:400px;
+     height:auto;
+     min-height:50px;
+     padding: 20px;
+     border-radius :10px;
+}
+.local button{
+   background-color: blue;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    padding: 10px;
+    margin-top:20px;
+    margin-bottom:20px;
+    margin-right:5px;
+    cursor: pointer;
+}
+.local button:hover {
+ background-color: orangered;
+}
+.session {
+      background-color: #ffffff;
+     margin: 20px auto 20px auto;
+     width:100%;
+    max-width:400px;
+    height:auto;
+    min-height:140px;
+     padding: 20px;
+     border-radius :10px;
+}
+.session p {
+    margin:20px;
+}
+/* لما الدارك مود يشتغل، غير لون الخلفية والكلام */
+body.dark-theme {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* هنا بنغير لون الصناديق البيضاء لرمادي غامق في الدارك مود */
+body.dark-theme .cookie, 
+body.dark-theme .local, 
+body.dark-theme .session {
+    background-color: #2a2a2a;
+}
+
+/* نغير لون الـ input عشان يليق مع الدارك مود */
+body.dark-theme .cookie input {
+    background-color: #3b3b3b;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* نغير لون الزراير للون البرتقالي اللي في صورتك */
+body.dark-theme button {
+    background-color: #e07a3e;
+}

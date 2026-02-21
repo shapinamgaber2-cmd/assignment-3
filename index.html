@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+    <h1>Simple Storage App</h1>
+    <div class="cookie">
+        <h2>Login (Cookie)</h2>
+        <input type="text" id="name" placeholder="Enter your name">
+        <div >
+        <button onclick="login()">Login</button>
+        <button onclick="logout()">Logout</button>
+        <p id="welcome"></p>
+        </div>
+    </div>
+    <div class="local">
+        <h2>Dark Mode (LocalStorage)</h2>
+        <button onclick="changemode('black')">Change Mode</button>
+    </div>
+    <div class="session">
+        <h2>Session Counter (sessionStorage)</h2>
+        <p id="counter"></p>
+    </div>
+    </div>
+    <script>
+        function login() {
+            const name=document.getElementById("name").value;
+            document.cookie="user="+name;
+            showuser();
+        }
+        function showuser(){
+            const user=getcookie();
+            if(user)
+        {
+              document.getElementById("welcome").innerText="Welcome "+user;
+        }
+        }
+        function getcookie(){
+            return document.cookie.split("=")[1];
+        }
+         function showuserout(){
+            const user=getcookie();
+            if(user)
+        {
+              document.getElementById("welcome").innerText="";
+        }
+        }
+        function logout() {
+            document.cookie = "username=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.getElementById("name").value = ""; // Clear input field
+            showuserout();
+        }
+        if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-theme");
+    }
+
+    function changemode() {
+        // أهو الـ toggle اللي إنتي عايزاه! بيحط الكلاس أو يشيله
+        document.body.classList.toggle("dark-theme"); 
+        
+        // هنا بنحفظ اختياره في الـ localStorage
+        if (document.body.classList.contains("dark-theme")) {
+            localStorage.setItem("theme", "dark");
+        } else {
+            localStorage.setItem("theme", "light");
+        }
+    }
+        let count=sessionStorage.getItem("counter") ||0;
+        count++;
+        sessionStorage.setItem("counter",count);
+        document.getElementById("counter").innerText= "You Visited this page "+count +" Times";
+    </script>
+</body>
+</html>
